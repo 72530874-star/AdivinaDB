@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>DB Classic</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Imagen izquierda -->
+        <img src="img/GM.png" alt="" class="img-izquierda">
+
+        <!-- Imagen derecha -->
+        <img src="img/dragombound1.png" alt="" class="img">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="puntaje">
+                <img src="img/oro.png" alt="Puntos">
+                <span class="puntos">0</span>
+            </div>
+            <h1>DB Classic</h1>
+            <div class="jugador">
+                <span class="nombre">-</span>
+                <img src="img/user.png" alt="Jugador">
+            </div>
+        </header>
+
+        <!-- PANTALLA DE BIENVENIDA -->
+        <main class="inicio">
+            <h2>¡Bienvenido!</h2>
+            <p>Ingresa tu nombre para jugar</p>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+            <button class="btn" id="comenzar">Comenzar</button>
+        </main>
+
+        <!-- SECCIÓN CONTACTO -->
+        <footer class="contacto">
+            <h3>Contáctanos</h3>
+            <p>¿Tienes dudas o sugerencias? Escríbenos:</p>
+            <ul>
+                <li>
+                    <img src="img/email.png" alt="Email" width="20">
+                    <a href="mailto:jhonatanchangj@gmail.com">contacto@tujuego.com</a>
+                </li>
+                <li>
+                    <img src="img/wpp.png" alt="WhatsApp" width="20">
+                    <a href="https://wa.me/51978016871" target="_blank">+51 97 80 16 871</a>
+                </li>
+                <li>
+                    <img src="img/12.png" alt="Instagram" width="20">
+                    <a href="https://www.instagram.com/jhonatanrivera20" target="_blank">@tujuego</a>
+                </li>
+            </ul>
+        </footer>
+    </div>
+
+    <!-- 🎵 Música de fondo -->
+    <audio id="musicaFondo" src="audio/fondo.mp3" autoplay loop></audio>
+
+    <!-- 🔊 Sonido de clic -->
+    <audio id="clickSound" src="audio/click.mp3" preload="auto"></audio>
+
+    <script>
+        // --- MÚSICA DE FONDO ---
+        const musicaFondo = document.getElementById('musicaFondo');
+        musicaFondo.volume = 0.3;
+
+        window.addEventListener('load', () => {
+            const playPromise = musicaFondo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    document.body.addEventListener('click', () => {
+                        musicaFondo.play();
+                    }, { once: true });
+                });
+            }
+        });
+
+        // --- SONIDO DE CLIC ---
+        const clickSound = document.getElementById('clickSound');
+        function reproducirClick() {
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
+
+        // --- BOTÓN COMENZAR ---
+        const nombreInput = document.querySelector("#nombre");
+        const btnComenzar = document.querySelector("#comenzar");
+
+        btnComenzar.addEventListener("click", () => {
+            reproducirClick(); // sonido al presionar
+
+            const nombre = nombreInput.value.trim();
+
+            if (nombre === "") {
+                alert("⚠️ Por favor, ingresa tu nombre antes de comenzar.");
+                nombreInput.focus();
+                return;
+            }
+
+            // Guardar nombre y reiniciar datos
+            localStorage.setItem("nombre", nombre);
+            localStorage.setItem("puntaje-total", 0);
+            localStorage.removeItem("categorias-jugadas");
+
+            // Redirigir al menú
+            location.href = "menu.html";
+        });
+    </script>
+</body>
+</html>

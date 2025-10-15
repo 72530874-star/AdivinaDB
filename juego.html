@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <title>Game Quiz</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Imagen izquierda -->
+        <img src="img/dragombound3.png" alt="" class="img-izquierda">
+
+        <!-- Imagen derecha -->
+        <img src="img/dragombound2.png" alt="" class="img">
+        
+        <header>
+            <div class="puntaje">
+                <img src="img/oro.png" alt="">
+                <span class="puntos" id="puntos">0</span>
+            </div>
+            <h1>QUIZ</h1>
+            <div class="jugador">
+                <span class="nombre" id="nombre">-</span>
+                <img src="img/user.png" alt="">
+            </div>
+        </header>
+
+        <main class="juego">
+            <div class="contador-pregunta">
+                <span id="num-pregunta" class="num-pregunta">01</span> /
+                <span>5</span>
+            </div>
+            <p id="txt-pregunta" class="pregunta">¿Texto de la pregunta 1?</p>
+
+            <div class="opciones" id="opciones">
+                <button class="opcion" id="a">Opción A</button>
+                <button class="opcion" id="b">Opción B</button>
+                <button class="opcion" id="c">Opción C</button>
+                <button class="opcion" id="d">Opción D</button>
+            </div>
+
+            <button class="btn" id="siguiente">Siguiente</button>
+        </main>
+    </div>
+
+    <!-- 🎵 Música de fondo -->
+    <audio id="musicaFondo" src="audio/fondo.mp3" autoplay loop></audio>
+
+    <!-- 🔊 Sonido de clic -->
+    <audio id="clickSound" src="audio/click.mp3" preload="auto"></audio>
+
+    <script src="js/juego.js"></script>
+    <script>
+        // --- MÚSICA DE FONDO ---
+        const musicaFondo = document.getElementById('musicaFondo');
+        musicaFondo.volume = 0.3;
+
+        window.addEventListener('load', () => {
+            const playPromise = musicaFondo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    document.body.addEventListener('click', () => {
+                        musicaFondo.play();
+                    }, { once: true });
+                });
+            }
+        });
+
+        // --- SONIDO DE CLIC ---
+        const clickSound = document.getElementById('clickSound');
+        function reproducirClick() {
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
+
+        // Reproduce sonido al hacer clic en cualquier botón
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === "BUTTON") {
+                reproducirClick();
+            }
+        });
+
+        // --- VERIFICAR SI EL NOMBRE EXISTE EN LOCALSTORAGE ---
+        const nombreJugador = localStorage.getItem("nombre");
+        const spanNombre = document.getElementById("nombre");
+
+        if (!nombreJugador || nombreJugador.trim() === "") {
+            alert("⚠️ Debes ingresar tu nombre antes de jugar.");
+            window.location.href = "index.html"; // Redirige al inicio
+        } else {
+            spanNombre.textContent = nombreJugador;
+        }
+    </script>
+</body>
+</html>
